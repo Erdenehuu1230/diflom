@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Санхүүгийн менежер</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body
+    onload="
+      guardPage('financial_manager');
+      initFinancialManagerPage();
+      loadAppraiserData();
+    "
+  >
+    <header class="topbar">
+      <div class="container nav">
+        <div class="logo">Auto<span>Check</span> MN</div>
+        <div class="nav-right">
+          <span id="currentUserLabel"></span>
+          <button class="btn secondary small" onclick="logout()">Гарах</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-section">
+      <div class="container">
+        <h1 class="page-title">Санхүүгийн менежерийн хэсэг</h1>
+        <p class="muted">Энд зөвхөн эд ангийн мэдээлэл, үнийг оруулна.</p>
+
+        <div class="panel">
+          <h2>Эд ангийн үнэ бүртгэх</h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="partName">Эд ангийн нэр</label>
+              <select id="partName">
+                <option value="">Эд анги сонгоно уу</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="partCode">Код</label>
+              <input type="text" id="partCode" readonly />
+            </div>
+
+            <div class="form-group">
+              <label for="partCarBrand">Машины марк</label>
+              <select id="partCarBrand" onchange="loadFinancialCarModels()">
+                <option value="">Марк сонгоно уу</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="partCarModel">Машины загвар</label>
+              <select
+                id="partCarModel"
+                onchange="loadFinancialCarGenerations()"
+              >
+                <option value="">Эхлээд марк сонгоно уу</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="partCarGeneration">Машины үе / кузов</label>
+              <select id="partCarGeneration">
+                <option value="">Эхлээд загвар сонгоно уу</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="partPrice">Үнэ (₮)</label>
+              <input type="number" id="partPrice" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="partNote">Тэмдэглэл</label>
+            <textarea id="partNote" rows="4"></textarea>
+          </div>
+
+          <button class="btn primary" onclick="savePartPrice()">
+            Эд ангийн мэдээлэл хадгалах
+          </button>
+        </div>
+
+        <div class="panel top-space">
+          <h2>Бүртгэсэн эд ангийн жагсаалт</h2>
+          <div id="appraiserPartList" class="card-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <script src="finacial.js"></script>
+  </body>
+</html>

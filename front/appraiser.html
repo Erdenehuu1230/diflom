@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Үнэлгээний ажилтны хэсэг</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body
+    onload="
+      guardPage('appraiser');
+      loadAppraiserCases();
+    "
+  >
+    <header class="topbar">
+      <div class="container nav">
+        <div class="logo">Auto<span>Check</span> MN</div>
+        <div class="nav-right">
+          <span id="currentUserLabel"></span>
+          <button class="btn secondary small" onclick="logout()">Гарах</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-section">
+      <div class="container">
+        <h1 class="page-title">Үнэлгээний ажилтны хэсэг</h1>
+        <p class="muted">
+          Осолын кейсийг сонгож, санхүүгийн ажилтны оруулсан эд ангиудаас сонгон
+          үнэлгээ гаргана.
+        </p>
+
+        <div class="panel">
+          <h2>Хэрэглэгчийн кейсүүд</h2>
+          <div id="appraiserCases" class="card-list"></div>
+        </div>
+
+        <div class="panel top-space">
+          <h2>Эд ангийн үнийн хайлт</h2>
+          <div class="search-row">
+            <input
+              type="text"
+              id="partSearchInput"
+              placeholder="Эд ангийн нэрээр хайх"
+            />
+            <button class="btn primary" onclick="searchFinancialParts()">
+              Хайх
+            </button>
+          </div>
+          <div id="partSearchResults" class="card-list top-space"></div>
+        </div>
+
+        <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+          <span class="image-modal-close">&times;</span>
+          <img id="modalImage" class="image-modal-content" />
+        </div>
+
+        <div class="panel top-space">
+          <h2>Ослын үнэлгээ гаргах</h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="selectedCaseId">Сонгосон кейс ID</label>
+              <input type="text" id="selectedCaseId" readonly />
+            </div>
+
+            <div class="form-group">
+              <label for="selectedPartsTotal"
+                >Сонгосон эд ангийн нийт үнэ</label
+              >
+              <input type="text" id="selectedPartsTotal" readonly />
+            </div>
+          </div>
+
+          <div class="panel" style="padding: 16px; margin-top: 12px">
+            <h3 style="margin-bottom: 12px">Сонгосон эд ангиуд</h3>
+            <div id="selectedPartList"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="repairWorkPrice">Засварын ажлын үнэ</label>
+              <input type="number" id="repairWorkPrice" />
+            </div>
+
+            <div class="form-group">
+              <label for="estimatedRepairCost">Нийт үнэлгээ</label>
+              <input type="text" id="estimatedRepairCost" readonly />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="damageSummary">Гэмтлийн тайлбар</label>
+            <textarea id="damageSummary" rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="appraisalNote">Дүгнэлт</label>
+            <textarea id="appraisalNote" rows="4"></textarea>
+          </div>
+
+          <button class="btn primary" onclick="submitSelectedAppraisal()">
+            Үнэлгээ гаргаад механик инженер рүү илгээх
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>

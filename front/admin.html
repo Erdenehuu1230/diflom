@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Админ хэсэг</title>
+    <link rel="stylesheet" href="home.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body
+    onload="
+      guardPage('admin');
+      loadAdminDashboard();
+      loadAdminStaffUsers();
+    "
+  >
+    <header class="topbar">
+      <div class="container nav">
+        <div class="logo">Auto<span>Check</span> MN</div>
+        <div class="nav-right">
+          <span id="currentUserLabel"></span>
+          <button class="btn secondary small" onclick="logout()">Гарах</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-section">
+      <div class="container">
+        <h1 class="page-title">Админ Dashboard</h1>
+        <p class="muted">Системийн ерөнхий хяналт, тоон мэдээлэл.</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Нийт кейс</h3>
+            <p id="totalCases">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Нийт эд анги</h3>
+            <p id="totalParts">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Нийт тайлан</h3>
+            <p id="totalReports">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Нэвтэрсэн role</h3>
+            <p id="adminRoleText">-</p>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <canvas id="casesChart"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <canvas id="partsChart"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <canvas id="statusChart"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <canvas id="activityChart"></canvas>
+          </div>
+        </div>
+        <div class="panel top-space">
+          <h2>Ажилтан бүртгэх</h2>
+          <p class="muted" style="margin-bottom: 16px">
+            Эндээс зөвхөн механик инженер эсвэл үнэлгээний ажилтан бүртгэнэ.
+          </p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="staffFullName">Овог нэр</label>
+              <input type="text" id="staffFullName" placeholder="Овог нэр" />
+            </div>
+
+            <div class="form-group">
+              <label for="staffRegisterNumber">Регистрийн дугаар</label>
+              <input
+                type="text"
+                id="staffRegisterNumber"
+                placeholder="АА12345678"
+                maxlength="10"
+              />
+            </div>
+            <div class="form-group">
+              <label for="staffEmail">И-мэйл</label>
+              <input
+                type="email"
+                id="staffEmail"
+                placeholder="name@gmail.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="staffPhone">Утас</label>
+              <input type="text" id="staffPhone" placeholder="99112233" />
+            </div>
+
+            <div class="form-group">
+              <label for="staffPassword">Нууц үг</label>
+              <input type="password" id="staffPassword" placeholder="Нууц үг" />
+            </div>
+
+            <div class="form-group">
+              <label for="staffRole">Хэрэглэгчийн төрөл</label>
+              <select id="staffRole">
+                <option value="">Сонгоно уу</option>
+                <option value="engineer">Механик инженер</option>
+                <option value="appraiser">Үнэлгээний ажилтан</option>
+                <option value="financial_manager">Санхүүгийн менежер</option>
+              </select>
+            </div>
+          </div>
+
+          <p
+            id="staffCreateError"
+            style="color: red; margin-bottom: 12px; display: none"
+          >
+            Алдаа гарлаа.
+          </p>
+
+          <p
+            id="staffCreateSuccess"
+            style="color: green; margin-bottom: 12px; display: none"
+          >
+            Амжилттай бүртгэгдлээ.
+          </p>
+
+          <button class="btn primary" onclick="adminCreateStaffUser()">
+            Ажилтан бүртгэх
+          </button>
+        </div>
+
+        <section class="card">
+          <h2>Бүртгэсэн ажилтнууд</h2>
+
+          <div class="table-wrapper">
+            <table id="staffTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Нэр</th>
+                  <th>Email</th>
+                  <th>Утас</th>
+                  <th>Role</th>
+                  <th>Огноо</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="6">Ачааллаж байна...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="panel top-space">
+          <h2>Сүүлийн кейсүүд</h2>
+          <div id="adminCaseList" class="card-list"></div>
+        </div>
+
+        <div class="panel top-space">
+          <h2>Сүүлийн эд ангийн мэдээлэл</h2>
+          <div id="adminPartList" class="card-list"></div>
+        </div>
+
+        <div class="panel top-space">
+          <h2>Сүүлийн тайлангууд</h2>
+          <div id="adminReportList" class="card-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>

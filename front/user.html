@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Хэрэглэгчийн хэсэг</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body
+    onload="
+      guardPage('user');
+      loadUserCases();
+    "
+  >
+    <header class="topbar">
+      <div class="container nav">
+        <div class="logo">Auto<span>Check</span> MN</div>
+        <div class="nav-right">
+          <span id="currentUserLabel"></span>
+          <button class="btn secondary small" onclick="logout()">Гарах</button>
+        </div>
+      </div>
+    </header>
+    <!-- Image Preview Modal -->
+    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+      <img id="modalImage" />
+    </div>
+    <section class="page-section">
+      <div class="container">
+        <h1 class="page-title">Хэрэглэгчийн хэсэг</h1>
+        <p class="muted">Ослын мэдээлэл, зургийг оруулна.</p>
+
+        <div class="panel">
+          <h2>Ослын кейс бүртгэх</h2>
+
+          <form id="caseForm" enctype="multipart/form-data">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Нэр</label>
+                <input type="text" id="fullName" readonly />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Утас</label>
+                <input type="text" id="phone" readonly />
+              </div>
+
+              <div class="form-group">
+                <label for="carBrand">Машины марк</label>
+                <select id="carBrand" required>
+                  <option value="">Сонгоно уу</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="carModel">Машины загвар</label>
+                <select id="carModel" required disabled>
+                  <option value="">Эхлээд марк сонгоно уу</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="carGeneration">Машины үе / кузов</label>
+                <select id="carGeneration" required disabled>
+                  <option value="">Эхлээд загвар сонгоно уу</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="plateNumber">Улсын дугаар</label>
+                <input type="text" id="plateNumber" required />
+              </div>
+
+              <div class="form-group">
+                <label for="damagePart">Гэмтсэн эд анги</label>
+                <select
+                  id="damagePart"
+                  name="damagePart"
+                  multiple
+                  style="height: 180px"
+                >
+                  <option value="Урд бампер">Урд бампер</option>
+                  <option value="Арын бампер">Арын бампер</option>
+                  <option value="Зүүн хаалга">Зүүн хаалга</option>
+                  <option value="Баруун хаалга">Баруун хаалга</option>
+                  <option value="Капот">Капот</option>
+                  <option value="Фар">Фар</option>
+                  <option value="Зүүн крыло">Зүүн крыло</option>
+                  <option value="Баруун крыло">Баруун крыло</option>
+                </select>
+                <small style="color: #6b7280"
+                  >Ctrl эсвэл Cmd дарж байгаад олон эд анги сонгоно.</small
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="accidentDate">Ослын огноо</label>
+                <input
+                  type="datetime-local"
+                  id="accidentDate"
+                  name="accidentDate"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="damageDescription">Ослын тайлбар</label>
+              <textarea id="damageDescription" rows="4"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="driverPhoto">Ослын зургууд</label>
+              <input type="file" id="driverPhoto" accept="image/*" multiple />
+            </div>
+
+            <div class="preview-box">
+              <p id="previewText">Зургийн preview энд харагдана</p>
+              <div
+                id="previewImageList"
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                  gap: 12px;
+                  margin-top: 12px;
+                "
+              ></div>
+            </div>
+
+            <button type="submit" class="btn primary">Кейс хадгалах</button>
+          </form>
+        </div>
+
+        <div class="panel top-space">
+          <h2>Миний кейсүүд</h2>
+          <div id="userCaseList" class="card-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Авто ослын үнэлгээний систем</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <div class="logo">Auto<span>Check</span> MN</div>
+        <div class="nav-right">
+          <button
+            type="button"
+            class="btn secondary small"
+            onclick="window.location.href = 'login.html'"
+          >
+            Нэвтрэх
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Авто ослын хохирлын үнэлгээг онлайнаар хурдан ав</h1>
+          <p>
+            Осол болсон мэдээлэл, зургаа системд оруулаад механик инженерийн
+            үнэлгээ, нийт үнэ, тайлбараа онлайнаар харах боломжтой.
+          </p>
+
+          <div class="hero-actions">
+            <button
+              type="button"
+              class="btn primary"
+              onclick="handleCreateCaseClick()"
+            >
+              Кейс үүсгэх
+            </button>
+            <button
+              type="button"
+              class="btn secondary"
+              onclick="window.location.href = 'login.html'"
+            >
+              Систем рүү нэвтрэх
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Системийн боломжууд</h3>
+          <p>• Хэрэглэгч ослын кейсээ онлайнаар бүртгэнэ</p>
+          <p>• Олон зураг upload хийж болно</p>
+          <p>• Механик инженер үнэлгээ гаргана</p>
+          <p>• Хэрэглэгч нийт үнэ, инженерийн дүгнэлтээ харна</p>
+          <p>• Админ системийн ерөнхий хяналт хийнэ</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title center">Яагаад энэ систем хэрэгтэй вэ?</h2>
+        <p class="section-subtitle center">
+          Ослын дараах мэдээлэл солилцоо, үнэлгээний процессыг илүү хялбар
+          болгож өгнө.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Хурдан бүртгэл</h3>
+            <p>
+              Хэрэглэгч ослын мэдээллээ хэдхэн алхмаар оруулж, кейс үүсгэнэ.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Ил тод үнэлгээ</h3>
+            <p>
+              Инженерийн дүгнэлт, эд ангийн үнэ, засварын үнэ, нийт үнэлгээ
+              тусдаа харагдана.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Нэгтгэсэн хяналт</h3>
+            <p>
+              Хэрэглэгч, инженер, үнэлгээний ажилтан, админ бүгд өөрийн хэсгээс
+              ажиллана.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="panel cta-box">
+          <h2 class="section-title">Кейсээ одоо үүсгэх үү?</h2>
+          <p class="muted">
+            Хэрэв та нэвтрээгүй бол эхлээд login цонх гарч ирнэ.
+          </p>
+          <button
+            type="button"
+            class="btn primary"
+            onclick="handleCreateCaseClick()"
+          >
+            Кейс үүсгэх
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay" id="loginModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Системд нэвтрэх</h2>
+          <button
+            type="button"
+            class="icon-btn"
+            id="closeLoginBtn"
+            aria-label="Хаах"
+          >
+            ×
+          </button>
+        </div>
+
+        <p class="muted" style="margin-bottom: 18px">
+          Нэвтрээд өөрийн эрхийн дагуу систем рүү орно уу.
+        </p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">И-мэйл</label>
+            <input type="text" id="username" placeholder="name@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Нууц үг</label>
+            <input type="password" id="password" placeholder="Нууц үг" />
+          </div>
+
+          <div class="form-group">
+            <label>Хэрэглэгчийн төрөл</label>
+            <input type="text" value="Хэрэглэгч" readonly />
+          </div>
+
+          <p
+            id="loginError"
+            style="color: red; margin-bottom: 12px; display: none"
+          >
+            Нэвтрэх мэдээлэл буруу байна.
+          </p>
+
+          <button type="submit" class="btn primary full" id="loginBtn">
+            Нэвтрэх
+          </button>
+        </form>
+
+        <div class="top-space">
+          <button type="button" class="btn secondary full" id="showRegisterBtn">
+            Бүртгүүлэх
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal-overlay" id="registerModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Шинэ хэрэглэгч бүртгэх</h2>
+          <button
+            type="button"
+            class="icon-btn"
+            id="closeRegisterBtn"
+            aria-label="Хаах"
+          >
+            ×
+          </button>
+        </div>
+
+        <p class="muted" style="margin-bottom: 18px">
+          Мэдээллээ бөглөж бүртгүүлээд дараа нь нэвтэрнэ үү.
+        </p>
+
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regFullName">Овог нэр</label>
+            <input type="text" id="regFullName" placeholder="Овог нэр" />
+          </div>
+
+          <div class="form-group">
+            <label for="regRegisterNumber">Регистрийн дугаар</label>
+            <input
+              type="text"
+              id="regRegisterNumber"
+              placeholder="АА00112233"
+              maxlength="10"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">И-мэйл</label>
+            <input type="email" id="regEmail" placeholder="name@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">Утас</label>
+            <input type="text" id="regPhone" placeholder="99112233" />
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Нууц үг</label>
+            <input type="password" id="regPassword" placeholder="Нууц үг" />
+          </div>
+
+          <div class="form-group">
+            <label>Хэрэглэгчийн төрөл</label>
+            <input type="hidden" id="role" value="user" />
+            <input type="text" value="Хэрэглэгч" readonly />
+          </div>
+
+          <p
+            id="registerError"
+            style="color: red; margin-bottom: 12px; display: none"
+          >
+            Бүртгэх үед алдаа гарлаа.
+          </p>
+
+          <p
+            id="registerSuccess"
+            style="color: green; margin-bottom: 12px; display: none"
+          >
+            Амжилттай бүртгэгдлээ.
+          </p>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <button type="submit" class="btn primary" style="flex: 1">
+              Бүртгүүлэх
+            </button>
+            <button
+              type="button"
+              class="btn secondary"
+              id="cancelRegisterBtn"
+              style="flex: 1"
+            >
+              Болих
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Механик инженерийн хэсэг</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body
+    onload="
+      guardPage('engineer');
+      loadEngineerReviewCases();
+    "
+  >
+    <header class="topbar">
+      <div class="container nav">
+        <div class="logo">Auto<span>Check</span> MN</div>
+        <div class="nav-right">
+          <span id="currentUserLabel"></span>
+          <button class="btn secondary small" onclick="logout()">Гарах</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-section">
+      <div class="container">
+        <h1 class="page-title">Механик инженерийн хэсэг</h1>
+        <p class="muted">
+          Үнэлгээний ажилтны үнэлсэн кейсүүдийг шалгаж, зөв бол баталж хаана,
+          шаардлагатай бол тайлбарын хамт буцаана.
+        </p>
+
+        <div class="panel">
+          <h2>Шалгах кейсүүд</h2>
+          <div id="engineerCases" class="card-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
